@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg-primary: #000000;
+  --bg-secondary: #141414;
+  --bg-elevated: #1b1b1b;
+  --bg-glass: rgba(18, 18, 18, 0.82);
+  --text-primary: #ffffff;
+  --text-secondary: #a1a19c;
+  --text-muted: #72726d;
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --accent: #d5f633;
+  --accent-ink: #111111;
+  --pill-bg: #ffffff;
+  --pill-ink: #000000;
+  --card-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+  --card-ring: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="light"] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f4f4f2;
+  --bg-elevated: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --text-primary: #000000;
+  --text-secondary: #565652;
+  --text-muted: #7c7c76;
+  --border-subtle: rgba(0, 0, 0, 0.1);
+  --border-strong: rgba(0, 0, 0, 0.22);
+  --accent: #2e53ff;
+  --accent-ink: #ffffff;
+  --pill-bg: #000000;
+  --pill-ink: #ffffff;
+  --card-shadow: 0 24px 65px rgba(0, 0, 0, 0.1);
+  --card-ring: rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.theme-ready,
+html.theme-ready body,
+html.theme-ready .theme-surface,
+html.theme-ready .theme-transition {
+  transition:
+    background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.4s ease;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.font-display {
+  font-family: "Antonio", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Text reveal clip masks */
+.reveal-mask {
+  overflow: hidden;
+  display: inline-block;
+  vertical-align: bottom;
+  padding-right: 0.14em;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+/* Projects showcase card hover glow */
+[data-theme="dark"] .project-card-settled:hover {
+  box-shadow: 0 24px 60px -14px rgba(213, 246, 51, 0.18), 0 18px 40px rgba(0, 0, 0, 0.72);
+}
+
+[data-theme="light"] .project-card-settled:hover {
+  box-shadow: 0 24px 55px -14px rgba(46, 83, 255, 0.18), 0 14px 32px rgba(0, 0, 0, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-ready,
+  html.theme-ready body,
+  html.theme-ready .theme-surface,
+  html.theme-ready .theme-transition {
+    transition: none !important;
+  }
+}
